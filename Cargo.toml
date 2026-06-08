@@ -1,0 +1,41 @@
+[package]
+name = "n32l4"
+version = "0.1.0"
+edition = "2021"
+description = "Peripheral access API for NSING N32L4xx microcontrollers (svd2rust-generated)"
+license = "MIT OR Apache-2.0"
+keywords = ["n32", "svd2rust", "no_std", "embedded"]
+categories = ["embedded", "no-std", "hardware-support"]
+repository = "https://codeberg.org/HeroesLament/n32l4-pac"
+build = "build.rs"
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+
+[package.metadata.docs.rs]
+default-target = "thumbv7em-none-eabihf"
+features = ["rt", "n32l403"]
+targets = []
+
+[lib]
+name = "n32l4"
+path = "src/lib.rs"
+
+[dependencies]
+cortex-m = "0.7.7"
+vcell = "0.1.3"
+
+[dependencies.cortex-m-rt]
+version = "0.7.3"
+optional = true
+
+[dependencies.critical-section]
+version = "1.1.2"
+optional = true
+
+[features]
+default = []
+n32l403 = []
+n32l406 = []
+rt = ["cortex-m-rt/device"]
