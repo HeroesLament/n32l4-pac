@@ -32,7 +32,7 @@ svd/N32L40x.svd                          pristine vendor SVD (read-only input)
                                          strip per-peripheral register prefix
                                          (RCC_CFG -> cfg), add field
                                          <enumeratedValues> the HAL relies on
-  -> (3) svd2rust 0.31.5                 generate the PAC
+  -> (3) svd2rust 0.37.1                 generate the PAC
   -> (4) form                            split into the module tree
 ```
 
@@ -44,8 +44,20 @@ from a cleaned SVD: register names have the peripheral prefix stripped
 match on `Sclksw::Pll`, `Ahbpres::Div2`). The raw NSING vendor SVD has neither.
 Stage 2 reproduces that dialect so the HAL stays close to upstream rather than
 being rewritten against raw register names / bare bit accessors. Enum values
-are sourced from the n32g4 PAC and cross-checked against the vendor SDK
-headers (`n32l40-sdk/.../inc/`), never invented.
+are cross-checked against the vendor SDK headers (`n32l40-sdk/.../inc/`),
+never invented. NOTE: the variant *names* come from the n32g4 PAC but the
+*values* are SDK-sourced, because the encodings are NOT always identical --
+e.g. N32L4 `SCLKSW` is Msi=0/Hsi=1/Hse=2/Pll=3 (it has an MSI source) whereas
+the n32g4 enum is Hsi=0/Hse=1/Pll=2; copying n32g4 values blindly would select
+the wrong clock source on L4 silicon.
+
+The n32g4 PAC's identifier shape (`Sclksw`, `SclkswR`, `CfgSpec` -- PascalCase
+types, `R`/`W` reader/writer suffixes, no `_A`/`_SPEC`) is the svd2rust **0.32+
+default theme**. svd2rust <= 0.31 emits the legacy shape (`SCLKSW_A`,
+`SCLKSW_R`, `CFG_SPEC`, CONSTANT_CASE peripherals) which the HAL does not
+resolve against. The PAC is therefore generated with svd2rust **0.37.1**; this
+also yields PascalCase peripheral names (`Rcc`, not `RCC`), so no separate
+casing patch is needed.
 
 COMP is intentionally NOT prefix-stripped (mixed `COMP_`/`COMP1_`/`COMP2_`
 prefixes would collide); the firmware does not use COMP for the control loop.

@@ -35,6 +35,43 @@
   _strip: ["PWR_"]
 "RCC":
   _strip: ["RCC_"]
+  # Field enumeratedValues the n32g4-lineage HAL matches on. svdtools names the
+  # generated enum after the field (SCLKSW -> svd2rust `Sclksw`), which is what
+  # the HAL references. Register is keyed by its POST-_strip name ("CFG", not
+  # "RCC_CFG"): _strip runs before bare register keys in process_peripheral.
+  # VALUES ARE SDK-VERIFIED against n32l40-sdk/.../inc/n32l40x_rcc.h, NOT copied
+  # from the n32g4 PAC: the N32L4 SCLKSW encoding differs (it adds MSI=0), so
+  # the n32g4 Sclksw{Hsi=0,Hse=1,Pll=2} would select the WRONG clock source on
+  # L4 silicon. AHBPRES/APB1PRES do match the n32g4 values (also SDK-verified).
+  "CFG":
+    "SCLKSW":
+      Msi: [0, "MSI selected as system clock"]
+      Hsi: [1, "HSI selected as system clock"]
+      Hse: [2, "HSE selected as system clock"]
+      Pll: [3, "PLL selected as system clock"]
+    # AHBPRES: SDK RCC_SYSCLK_DIV* values >>4 (field is bits 4:7).
+    "AHBPRES":
+      Div1: [0, "SYSCLK not divided"]
+      Div2: [8, "SYSCLK divided by 2"]
+      Div4: [9, "SYSCLK divided by 4"]
+      Div8: [10, "SYSCLK divided by 8"]
+      Div16: [11, "SYSCLK divided by 16"]
+      Div64: [12, "SYSCLK divided by 64"]
+      Div128: [13, "SYSCLK divided by 128"]
+      Div256: [14, "SYSCLK divided by 256"]
+      Div512: [15, "SYSCLK divided by 512"]
+    # APB1PRES: SDK RCC_HCLK_DIV* values >>8 (field is bits 8:10).
+    "APB1PRES":
+      Div1: [0, "HCLK not divided"]
+      Div2: [4, "HCLK divided by 2"]
+      Div4: [5, "HCLK divided by 4"]
+      Div8: [6, "HCLK divided by 8"]
+      Div16: [7, "HCLK divided by 16"]
+    # APB2PRES shares APB1's 3-bit 0b1xx divider encoding. The HAL writes
+    # apb2pres().variant(_: Apb1pres), so this field MUST reuse the Apb1pres
+    # type rather than get its own enum -> derive it.
+    "APB2PRES":
+      _derivedFrom: APB1PRES
 "RTC":
   _strip: ["RTC_"]
 "SPI*":
