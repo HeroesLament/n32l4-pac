@@ -1,0 +1,53 @@
+# Stage 2: svdtools structural normalization for NSING N32L4xx.
+# Strips the per-peripheral register-name prefix so the PAC presents the
+# same dialect as the n32g4 family PAC (e.g. RCC_CFG -> cfg). Field names
+# are already prefix-free and need no patching. COMP is intentionally left
+# alone (mixed COMP/COMP1/COMP2 prefixes would collide on strip).
+"ADC":
+  _strip: ["ADC_"]
+"CAN":
+  _strip: ["CAN_"]
+"DAC":
+  _strip: ["DAC_"]
+"DBG":
+  _strip: ["DBG_"]
+"DMA":
+  _strip: ["DMA_"]
+"EXTI":
+  _strip: ["EXTI_"]
+"FLASH":
+  _strip: ["FLASH_"]
+"GPIO*":
+  _strip: ["GPIOx_"]
+"AFIO":
+  _strip: ["AFIO_"]
+"I2C*":
+  _strip: ["I2C_"]
+"IWDG":
+  _strip: ["IWDG_"]
+"LPTIM":
+  _strip: ["LPTIM_"]
+"LPUART":
+  _strip: ["LPUART_"]
+"OPAMP":
+  _strip: ["OPA_"]
+"PWR":
+  _strip: ["PWR_"]
+"RCC":
+  _strip: ["RCC_"]
+"RTC":
+  _strip: ["RTC_"]
+"SPI*":
+  _strip: ["SPI_"]
+"TIM*":
+  _strip: ["TIMx_"]
+"TSC":
+  _strip: ["TSC_"]
+"USART*":
+  _strip: ["USART_"]
+"UART*":
+  _strip: ["USART_"]
+"WWDG":
+  _strip: ["WWDG_"]
+"USB":
+  _strip: ["USB_"]
