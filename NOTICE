@@ -1,0 +1,32 @@
+n32l4 (n32l4-pac)
+=================
+
+A svd2rust-generated peripheral access crate (PAC) for the NSING N32L4xx
+(N32L403 / N32L406) microcontroller family.
+
+Attribution
+-----------
+
+This crate follows the conventions and lineage of the n32-rs project's PAC
+work for the N32 family:
+
+    https://github.com/n32-rs
+
+originally authored by Sparrowgrine and the n32-rs contributors, licensed
+MIT OR Apache-2.0. This crate is generated independently from the NSING
+N32L40x vendor SVD using svd2rust 0.37.1 plus an svdtools enrichment pass
+(see tools/svd_patch.yaml), but adopts the same dual-license terms and credits
+the upstream n32-rs work from which the approach derives.
+
+Generation inputs (NSING vendor SVD and SDK headers) are vendor materials and
+are not redistributed here; only the generated Rust API is included.
+
+License
+-------
+
+Licensed under either of
+
+  * MIT license (LICENSE-MIT)
+  * Apache License, Version 2.0 (LICENSE-APACHE)
+
+at your option.
