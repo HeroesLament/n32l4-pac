@@ -3,6 +3,16 @@
 # same dialect as the n32g4 family PAC (e.g. RCC_CFG -> cfg). Field names
 # are already prefix-free and need no patching. COMP is intentionally left
 # alone (mixed COMP/COMP1/COMP2 prefixes would collide on strip).
+# Vendor SVD defines SPI2 as a full, independent peripheral whose register
+# block is byte-identical to SPI1 (verified). svd2rust therefore emits a
+# redundant spi2::RegisterBlock distinct from spi1::RegisterBlock, which
+# breaks the HAL's `Instance: Deref<Target = spi1::RegisterBlock>` bound for
+# SPI2 (the stm32f4xx-hal model assumes all SPIn share spi1's block).
+# Derive SPI2 from SPI1 so both share one RegisterBlock, matching the
+# upstream convention. SPI2 keeps its own name/baseAddress/interrupt.
+_derive:
+  SPI2: SPI1
+
 "ADC":
   _strip: ["ADC_"]
 "CAN":
