@@ -49,6 +49,45 @@ _derive:
   _strip: ["DBG_"]
 "DMA":
   _strip: ["DMA_"]
+  # Collapse the 8 per-channel register groups (CHCFG/TXNUM/PADDR/MADDR/CHSEL,
+  # 0x14 stride starting at 0x08) into one indexable cluster CH[1..8], so the
+  # PAC exposes dma.ch(n).chcfg() like ST's clustered DMA SVDs. This lets the
+  # HAL's per-channel accessor return one Ch type instead of 8 distinct
+  # Chcfg1..8 register types. INTSTS/INTCLR/CHMAPEN stay top-level.
+  _cluster:
+    "CH[%s]":
+      description: "DMA channel %s registers"
+      "CHCFG*":
+        # Field enums absent from vendor SVD; values UM-verified (DMA CHCFG
+        # register): MEM2MEM bit14 0=mem<->periph/1=mem2mem; PRIOLVL 13:12
+        # 00=Low/01=Medium/10=High/11=VeryHigh; MSIZE 11:10 & PSIZE 9:8
+        # 00=8/01=16/10=32-bit. Variant names match HAL chcfg closures.
+        "MEM2MEM":
+          Disabled: [0, "Transfer between memory and peripheral"]
+          Enabled: [1, "Memory to memory mode"]
+        "PRIOLVL":
+          Low: [0, "Low priority"]
+          Medium: [1, "Medium priority"]
+          High: [2, "High priority"]
+          VeryHigh: [3, "Very high priority"]
+        "MSIZE":
+          Bits8: [0, "8-bit"]
+          Bits16: [1, "16-bit"]
+          Bits32: [2, "32-bit"]
+        "PSIZE":
+          Bits8: [0, "8-bit"]
+          Bits16: [1, "16-bit"]
+          Bits32: [2, "32-bit"]
+        "CIRC":
+          Disabled: [0, "Circular mode disabled"]
+          Enabled: [1, "Circular mode enabled"]
+        "DIR":
+          FromPeripheral: [0, "Read from peripheral (peripheral to memory)"]
+          FromMemory: [1, "Read from memory (memory to peripheral)"]
+      "TXNUM*": {}
+      "PADDR*": {}
+      "MADDR*": {}
+      "CHSEL*": {}
 "EXTI":
   _strip: ["EXTI_"]
 "FLASH":
