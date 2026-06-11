@@ -92,8 +92,30 @@ _derive:
   _strip: ["TSC_"]
 "USART*":
   _strip: ["USART_"]
+  # STPB (CTRL2 bits 13:12) has no enumeratedValues in the vendor SVD, so
+  # svd2rust emits no `Stpb` enum and the HAL's Stpb::Stop* references fail.
+  # Add the enum; encoding is the standard STM32 USART CR2 STOP[1:0] field
+  # (RM-verified): 00=1, 01=0.5, 10=2, 11=1.5 stop bits. Variant names match
+  # the HAL (Stpb::Stop0p5/Stop1/Stop1p5/Stop2). Register keyed post-_strip.
+  "CTRL2":
+    "STPB":
+      Stop1: [0, "1 stop bit"]
+      Stop0p5: [1, "0.5 stop bit"]
+      Stop2: [2, "2 stop bits"]
+      Stop1p5: [3, "1.5 stop bits"]
 "UART*":
   _strip: ["USART_"]
+  # STPB (CTRL2 bits 13:12) has no enumeratedValues in the vendor SVD, so
+  # svd2rust emits no `Stpb` enum and the HAL's Stpb::Stop* references fail.
+  # Add the enum; encoding is the standard STM32 USART CR2 STOP[1:0] field
+  # (RM-verified): 00=1, 01=0.5, 10=2, 11=1.5 stop bits. Variant names match
+  # the HAL (Stpb::Stop0p5/Stop1/Stop1p5/Stop2). Register keyed post-_strip.
+  "CTRL2":
+    "STPB":
+      Stop1: [0, "1 stop bit"]
+      Stop0p5: [1, "0.5 stop bit"]
+      Stop2: [2, "2 stop bits"]
+      Stop1p5: [3, "1.5 stop bits"]
 "WWDG":
   _strip: ["WWDG_"]
 "USB":
