@@ -15,6 +15,32 @@ _derive:
 
 "ADC":
   _strip: ["ADC_"]
+  # Vendor SVD copy-pasted RSEQ2's field block into RSEQ3, so RSEQ3 carried
+  # SEQ7..SEQ12 (at the right bit offsets) instead of SEQ1..SEQ6. UM ch.17
+  # ADC_RSEQ3: bits 4:0=SEQ1 .. 29:25=SEQ6. Rename to the correct fields
+  # (offsets already correct; this is a name-only fix). Keyed post-_strip.
+  "RSEQ3":
+    _modify:
+      SEQ7:  {name: SEQ1}
+      SEQ8:  {name: SEQ2}
+      SEQ9:  {name: SEQ3}
+      SEQ10: {name: SEQ4}
+      SEQ11: {name: SEQ5}
+      SEQ12: {name: SEQ6}
+  # Same copy-paste bug: JOFFSET1 carried OFFSETJCH2 instead of OFFSETJCH1
+  # (UM ADC_JOFFSET1: OFFSETJCH1[11:0]).
+  "JOFFSET1":
+    _modify:
+      OFFSETJCH2: {name: OFFSETJCH1}
+  # Regular data register ADC_DAT (offset 0x4C, UM ch.17) is misnamed JDAT
+  # in the vendor SVD (collides conceptually with the injected JDAT1-4 at
+  # 0x3C-0x48 and the real JDAT-injected reg). Rename the 0x4C register and
+  # its field to DAT. Exact match "JDAT" does not touch JDAT1..JDAT4.
+  _modify:
+    JDAT: {name: DAT}
+  "DAT":
+    _modify:
+      JDAT: {name: DAT}
 "CAN":
   _strip: ["CAN_"]
 "DAC":
