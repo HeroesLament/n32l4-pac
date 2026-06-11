@@ -32,6 +32,35 @@ _derive:
   "JOFFSET1":
     _modify:
       OFFSETJCH2: {name: OFFSETJCH1}
+  # EXTRSEL (CTRL2 19:17) and EXTJSEL (CTRL2 14:12) have no enumeratedValues
+  # in the vendor SVD, so svd2rust emits bare 3-bit FieldWriters and the HAL
+  # carried a single hand-rolled stm32f4 EXTSEL enum (4-bit, wrong values for
+  # codes 100-111, and conflating the two domains) written via .bits(). The
+  # N32L40x has TWO DISTINCT trigger-source maps and the same code means
+  # different events per field, so each field gets its own enum.
+  # Values UM-VERIFIED against Table 17-5 (regular) and Table 17-6 (injected),
+  # EN_UM_N32L40x_Series_User_Manual_V2.5.0.pdf ch.17. Both fields are 3-bit.
+  "CTRL2":
+    # Table 17-5: ADC external triggering of regular channels.
+    "EXTRSEL":
+      Tim1Cc1: [0, "TIM1_CC1 event"]
+      Tim1Cc2: [1, "TIM1_CC2 event"]
+      Tim1Cc3: [2, "TIM1_CC3 event"]
+      Tim2Cc2: [3, "TIM2_CC2 event"]
+      Tim3Trgo: [4, "TIM3_TRGO event"]
+      Tim4Cc4: [5, "TIM4_CC4 event"]
+      Exti11Tim8Trgo: [6, "EXTI line 0-15 / TIM8_TRGO event"]
+      Swstrrch: [7, "SWSTRRCH software control bit"]
+    # Table 17-6: ADC external triggering of injection channels.
+    "EXTJSEL":
+      Tim1Trgo: [0, "TIM1_TRGO event"]
+      Tim1Cc4: [1, "TIM1_CC4 event"]
+      Tim2Trgo: [2, "TIM2_TRGO event"]
+      Tim2Cc1: [3, "TIM2_CC1 event"]
+      Tim3Cc4: [4, "TIM3_CC4 event"]
+      Tim4Trgo: [5, "TIM4_TRGO event"]
+      Exti15Tim8Cc4: [6, "EXTI line 0-15 / TIM8_CC4 event"]
+      Swstrjch: [7, "SWSTRJCH software control bit"]
   # Regular data register ADC_DAT (offset 0x4C, UM ch.17) is misnamed JDAT
   # in the vendor SVD (collides conceptually with the injected JDAT1-4 at
   # 0x3C-0x48 and the real JDAT-injected reg). Rename the 0x4C register and

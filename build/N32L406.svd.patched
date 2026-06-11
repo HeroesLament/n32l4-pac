@@ -212,7 +212,8 @@
                             <description>EXTJSEL</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>3</bitWidth>
-                        </field>
+                        <enumeratedValues><name>EXTJSEL</name><usage>read-write</usage><enumeratedValue><name>Tim1Trgo</name><description>TIM1_TRGO event</description><value>0</value></enumeratedValue><enumeratedValue><name>Tim1Cc4</name><description>TIM1_CC4 event</description><value>1</value></enumeratedValue><enumeratedValue><name>Tim2Trgo</name><description>TIM2_TRGO event</description><value>2</value></enumeratedValue><enumeratedValue><name>Tim2Cc1</name><description>TIM2_CC1 event</description><value>3</value></enumeratedValue><enumeratedValue><name>Tim3Cc4</name><description>TIM3_CC4 event</description><value>4</value></enumeratedValue><enumeratedValue><name>Tim4Trgo</name><description>TIM4_TRGO event</description><value>5</value></enumeratedValue><enumeratedValue><name>Exti15Tim8Cc4</name><description>EXTI line 0-15 / TIM8_CC4 event</description><value>6</value></enumeratedValue><enumeratedValue><name>Swstrjch</name><description>SWSTRJCH software control bit</description><value>7</value></enumeratedValue></enumeratedValues>
+            </field>
                         <field>
                             <name>EXTJTRIG</name>
                             <description>EXTJTRIG</description>
@@ -224,7 +225,8 @@
                             <description>EXTRSEL</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>3</bitWidth>
-                        </field>
+                        <enumeratedValues><name>EXTRSEL</name><usage>read-write</usage><enumeratedValue><name>Tim1Cc1</name><description>TIM1_CC1 event</description><value>0</value></enumeratedValue><enumeratedValue><name>Tim1Cc2</name><description>TIM1_CC2 event</description><value>1</value></enumeratedValue><enumeratedValue><name>Tim1Cc3</name><description>TIM1_CC3 event</description><value>2</value></enumeratedValue><enumeratedValue><name>Tim2Cc2</name><description>TIM2_CC2 event</description><value>3</value></enumeratedValue><enumeratedValue><name>Tim3Trgo</name><description>TIM3_TRGO event</description><value>4</value></enumeratedValue><enumeratedValue><name>Tim4Cc4</name><description>TIM4_CC4 event</description><value>5</value></enumeratedValue><enumeratedValue><name>Exti11Tim8Trgo</name><description>EXTI line 0-15 / TIM8_TRGO event</description><value>6</value></enumeratedValue><enumeratedValue><name>Swstrrch</name><description>SWSTRRCH software control bit</description><value>7</value></enumeratedValue></enumeratedValues>
+            </field>
                         <field>
                             <name>EXTRTRIG</name>
                             <description>EXTRTRIG</description>
